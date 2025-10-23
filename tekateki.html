@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEKA-TEKI</title>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 48px;
+        }
+
+        .teka-teki {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-top: 40px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            width: 60%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>TEKA-TEKI</h1>
+
+    <div class="teka-teki">
+        <p><strong>Pertanyaan:</strong> Siapakah aku? Aku adalah seekor hewan. Kakiku empat. Ekorku panjang.</p>
+
+        <input type="text" id="jawaban" placeholder="Tulis jawabanmu di sini...">
+        <br>
+        <button onclick="periksaJawaban()">Periksa Jawaban</button>
+
+        <p id="hasil"></p>
+    </div>
+
+    <script>
+        function periksaJawaban() {
+            let jawaban = document.getElementById("jawaban").value.toLowerCase().trim();
+            let hasil = document.getElementById("hasil");
+
+            if (jawaban === "kucing") {
+                hasil.textContent = "Benar! Aku adalah kucing 🐱";
+                hasil.style.color = "green";
+            } else if (jawaban === "") {
+                hasil.textContent = "Silakan isi jawaban terlebih dahulu!";
+                hasil.style.color = "orange";
+            } else {
+                hasil.textContent = "Salah! Coba lagi 😅";
+                hasil.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
